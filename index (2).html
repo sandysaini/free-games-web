@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yug Games 🎮</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d1a;--card:#16162a;--border:#2a2a4a;--text:#f0f0ff;--text2:#9090b0;--red:#ff4f6d;--orange:#ff9f43;--yellow:#ffd32a;--green:#0be881;--blue:#48dbfb;--purple:#a29bfe;--pink:#fd79a8;--teal:#00d2d3;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+header{text-align:center;padding:40px 20px 24px;position:relative;z-index:1;}
+.logo{font-family:'Fredoka One',cursive;font-size:clamp(38px,7vw,64px);background:linear-gradient(135deg,var(--yellow),var(--orange),var(--red),var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:float 3s ease-in-out infinite;line-height:1;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.tagline{color:var(--text2);font-size:14px;margin-top:6px;font-weight:600;}
+.section-title{font-family:'Fredoka One',cursive;font-size:19px;color:var(--text2);padding:0 20px 10px;max-width:1100px;margin:18px auto 0;position:relative;z-index:1;}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;max-width:1100px;margin:0 auto;padding:0 20px 32px;position:relative;z-index:1;}
+.game-card{background:var(--card);border:2px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:all 0.22s;}
+.game-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 16px 32px rgba(0,0,0,0.4);}
+.game-thumb{height:115px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+.game-info{padding:12px 14px 14px;}
+.game-title{font-family:'Fredoka One',cursive;font-size:17px;margin-bottom:3px;}
+.game-desc{font-size:12px;color:var(--text2);line-height:1.5;}
+.game-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:7px;text-transform:uppercase;letter-spacing:0.5px;}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.87);z-index:1000;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(8px);}
+#modal.open{display:flex;}
+#modal-inner{background:var(--card);border:2px solid var(--border);border-radius:20px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;animation:pop 0.28s cubic-bezier(.4,0,.2,1);}
+#modal-inner::-webkit-scrollbar{width:3px;}
+#modal-inner::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@keyframes pop{from{opacity:0;transform:scale(0.9) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+#modal-header{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:10;border-radius:20px 20px 0 0;}
+#modal-title{font-family:'Fredoka One',cursive;font-size:19px;}
+#close-btn{background:rgba(255,255,255,0.1);border:none;color:var(--text);width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+#close-btn:hover{background:rgba(255,255,255,0.2);}
+#modal-content{padding:18px;}
+.gbtn{display:block;margin:12px auto 0;border:none;font-family:'Fredoka One',cursive;font-size:15px;padding:10px 26px;border-radius:50px;cursor:pointer;transition:transform 0.15s;}
+.gbtn:hover{transform:scale(1.05);}
+.gbtn2{display:inline-block;margin:4px;border:none;font-family:'Fredoka One',cursive;font-size:13px;padding:7px 18px;border-radius:50px;cursor:pointer;transition:transform 0.15s;}
+.gbtn2:hover{transform:scale(1.05);}
+footer{text-align:center;padding:16px;color:var(--text2);font-size:12px;position:relative;z-index:1;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎮 Yug Games</div>
+  <div class="tagline">Best website for online gaming 🔥</div>
+</header>
+
+<div class="section-title">🕹️ Classic Games</div>
+<div class="games-grid">
+  <div class="game-card" onclick="openGame('snake')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a0a,#0d2b0d)">🐍</div><div class="game-info"><div class="game-title" style="color:var(--green)">Snake Game</div><div class="game-desc">Eat food, grow longer, don't hit the walls!</div><span class="game-tag" style="background:rgba(11,232,129,0.15);color:var(--green)">Classic</span></div></div>
+  <div class="game-card" onclick="openGame('circle')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a0a1a,#0d1b2b)">⭕</div><div class="game-info"><div class="game-title" style="color:var(--blue)">Draw Perfect Circle</div><div class="game-desc">How perfect is your circle? Get a score!</div><span class="game-tag" style="background:rgba(72,219,251,0.15);color:var(--blue)">Skill</span></div></div>
+  <div class="game-card" onclick="openGame('click')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0a12,#2b0d1a)">👆</div><div class="game-info"><div class="game-title" style="color:var(--pink)">Click Speed Test</div><div class="game-desc">How fast can you click in 10 seconds?</div><span class="game-tag" style="background:rgba(253,121,168,0.15);color:var(--pink)">Speed</span></div></div>
+  <div class="game-card" onclick="openGame('rps')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a0a,#0d2b1a)">🪨</div><div class="game-info"><div class="game-title" style="color:var(--green)">Rock Paper Scissors</div><div class="game-desc">Best of 5 against the computer!</div><span class="game-tag" style="background:rgba(11,232,129,0.15);color:var(--green)">Classic</span></div></div>
+  <div class="game-card" onclick="openGame('memory')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0a1a,#2b0d2b)">🃏</div><div class="game-info"><div class="game-title" style="color:var(--pink)">Memory Cards</div><div class="game-desc">Flip and find all matching pairs!</div><span class="game-tag" style="background:rgba(253,121,168,0.15);color:var(--pink)">Memory</span></div></div>
+  <div class="game-card" onclick="openGame('bubble')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a1a,#0d2b2b)">🔵</div><div class="game-info"><div class="game-title" style="color:var(--teal)">Bubble Pop</div><div class="game-desc">Pop all the bubbles before time runs out!</div><span class="game-tag" style="background:rgba(0,210,211,0.15);color:var(--teal)">Casual</span></div></div>
+  <div class="game-card" onclick="openGame('mine')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2b2b0d)">💣</div><div class="game-info"><div class="game-title" style="color:var(--yellow)">Minesweeper</div><div class="game-desc">Find all mines without hitting one!</div><span class="game-tag" style="background:rgba(255,211,42,0.15);color:var(--yellow)">Strategy</span></div></div>
+  <div class="game-card" onclick="openGame('basket')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0f0a,#2b1a0d)">🏀</div><div class="game-info"><div class="game-title" style="color:var(--orange)">Basketball</div><div class="game-desc">Hold to charge, release to shoot!</div><span class="game-tag" style="background:rgba(255,159,67,0.15);color:var(--orange)">Sports</span></div></div>
+  <div class="game-card" onclick="openGame('craft')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0f0a,#2b1a0d)">⚗️</div><div class="game-info"><div class="game-title" style="color:var(--orange)">Infinite Craft</div><div class="game-desc">Combine elements to discover new things!</div><span class="game-tag" style="background:rgba(255,159,67,0.15);color:var(--orange)">Creative</span></div></div>
+  <div class="game-card" onclick="openGame('dice')"><div class="game-thumb" style="background:linear-gradient(135deg,#0f0a1a,#1a0d2b)">🎲</div><div class="game-info"><div class="game-title" style="color:var(--purple)">Dice Roller</div><div class="game-desc">Roll dice and get the highest score in 5 rolls!</div><span class="game-tag" style="background:rgba(162,155,254,0.15);color:var(--purple)">Luck</span></div></div>
+</div>
+
+<div class="section-title">🧠 Quiz & Word Games</div>
+<div class="games-grid">
+  <div class="game-card" onclick="openGame('trivia')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0a2e,#2d1b69)">🧠</div><div class="game-info"><div class="game-title" style="color:var(--purple)">Trivia Quiz</div><div class="game-desc">10 questions across different topics!</div><span class="game-tag" style="background:rgba(162,155,254,0.15);color:var(--purple)">Quiz</span></div></div>
+  <div class="game-card" onclick="openGame('logo')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2b2b0d)">🏷️</div><div class="game-info"><div class="game-title" style="color:var(--yellow)">Logo Quiz</div><div class="game-desc">Guess the brand from its emoji logo!</div><span class="game-tag" style="background:rgba(255,211,42,0.15);color:var(--yellow)">Guess</span></div></div>
+  <div class="game-card" onclick="openGame('flag')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a2e,#0d2b4a)">🌍</div><div class="game-info"><div class="game-title" style="color:var(--blue)">Flag Quiz</div><div class="game-desc">Guess the country from its flag emoji!</div><span class="game-tag" style="background:rgba(72,219,251,0.15);color:var(--blue)">Geography</span></div></div>
+  <div class="game-card" onclick="openGame('song')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0a1a,#2b0d2b)">🎵</div><div class="game-info"><div class="game-title" style="color:var(--pink)">Guess the Movie</div><div class="game-desc">Guess the movie from emoji clues!</div><span class="game-tag" style="background:rgba(253,121,168,0.15);color:var(--pink)">Movies</span></div></div>
+  <div class="game-card" onclick="openGame('hang')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0a0a,#2b0d0d)">🔤</div><div class="game-info"><div class="game-title" style="color:var(--red)">Hangman</div><div class="game-desc">Guess the word before it's too late!</div><span class="game-tag" style="background:rgba(255,79,109,0.15);color:var(--red)">Word</span></div></div>
+  <div class="game-card" onclick="openGame('word')"><div class="game-thumb" style="background:linear-gradient(135deg,#1a0f0a,#2b1a0d)">✍️</div><div class="game-info"><div class="game-title" style="color:var(--orange)">Word Scramble</div><div class="game-desc">Unscramble the letters to find the word!</div><span class="game-tag" style="background:rgba(255,159,67,0.15);color:var(--orange)">Word</span></div></div>
+  <div class="game-card" onclick="openGame('math')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a0f,#0d2b1a)">🧮</div><div class="game-info"><div class="game-title" style="color:var(--teal)">Math Challenge</div><div class="game-desc">Solve math problems in 60 seconds!</div><span class="game-tag" style="background:rgba(0,210,211,0.15);color:var(--teal)">Math</span></div></div>
+  <div class="game-card" onclick="openGame('type')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a0f1a,#0d1a2b)">⌨️</div><div class="game-info"><div class="game-title" style="color:var(--blue)">Typing Speed</div><div class="game-desc">Type the sentence as fast as you can!</div><span class="game-tag" style="background:rgba(72,219,251,0.15);color:var(--blue)">Speed</span></div></div>
+</div>
+
+<div class="section-title">🏏⚽ Sports Games</div>
+<div class="games-grid">
+  <div class="game-card" onclick="openGame('cricket')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a1a0a,#0d2b0d)">🏏</div><div class="game-info"><div class="game-title" style="color:var(--green)">Guess the Cricketer</div><div class="game-desc">Identify 20 cricketers from emoji clues! 180+ players!</div><span class="game-tag" style="background:rgba(11,232,129,0.15);color:var(--green)">Cricket</span></div></div>
+  <div class="game-card" onclick="openGame('football')"><div class="game-thumb" style="background:linear-gradient(135deg,#0a0f1a,#0d1a2b)">⚽</div><div class="game-info"><div class="game-title" style="color:var(--blue)">Guess the Footballer</div><div class="game-desc">Identify 20 footballers from emoji clues! 180+ players!</div><span class="game-tag" style="background:rgba(72,219,251,0.15);color:var(--blue)">Football</span></div></div>
+</div>
+
+<footer>Made with ❤️ by Yug Developments · All games free forever 🎮</footer>
+
+<div id="modal">
+  <div id="modal-inner">
+    <div id="modal-header">
+      <div id="modal-title">Game</div>
+      <button id="close-btn" onclick="closeGame()">✕</button>
+    </div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ── ALL DATA ──────────────────────────────────────────────────
+const TRIVIA=[{q:"Capital of France?",opts:["London","Berlin","Paris","Madrid"],ans:2},{q:"How many planets in solar system?",opts:["7","8","9","10"],ans:1},{q:"15 × 15 = ?",opts:["200","215","225","235"],ans:2},{q:"Fastest land animal?",opts:["Lion","Horse","Cheetah","Leopard"],ans:2},{q:"Who wrote Harry Potter?",opts:["J.R.R Tolkien","J.K. Rowling","C.S. Lewis","Roald Dahl"],ans:1},{q:"Largest ocean?",opts:["Atlantic","Indian","Arctic","Pacific"],ans:3},{q:"Sides of a hexagon?",opts:["5","6","7","8"],ans:1},{q:"Red Planet?",opts:["Venus","Jupiter","Mars","Saturn"],ans:2},{q:"Chemical symbol for water?",opts:["WA","H2O","HO2","OW"],ans:1},{q:"Which country invented pizza?",opts:["France","Spain","Greece","Italy"],ans:3}];
+const LOGOS=[{emoji:"🍎",name:"apple",hint:"A fruit that's also a tech company"},{emoji:"🎯",name:"target",hint:"US retail store with red bullseye"},{emoji:"🐦",name:"twitter",hint:"Social media with a bird logo"},{emoji:"🔍",name:"google",hint:"World's biggest search engine"},{emoji:"📦",name:"amazon",hint:"World's biggest online store"},{emoji:"🎮",name:"xbox",hint:"Microsoft's gaming console"},{emoji:"🍕",name:"pizza hut",hint:"Famous pizza chain restaurant"},{emoji:"☕",name:"starbucks",hint:"Famous green coffee chain"},{emoji:"👟",name:"nike",hint:"Just Do It"},{emoji:"🚗",name:"tesla",hint:"Electric car by Elon Musk"}];
+const FLAGS=[{flag:"🇮🇳",name:"india",hint:"Largest democracy in the world"},{flag:"🇺🇸",name:"usa",hint:"Land of the free, home of the brave"},{flag:"🇬🇧",name:"uk",hint:"United Kingdom, Big Ben"},{flag:"🇯🇵",name:"japan",hint:"Land of the rising sun"},{flag:"🇧🇷",name:"brazil",hint:"Largest country in South America"},{flag:"🇦🇺",name:"australia",hint:"Home of kangaroos and koalas"},{flag:"🇨🇦",name:"canada",hint:"Famous for maple syrup"},{flag:"🇫🇷",name:"france",hint:"Home of the Eiffel Tower"},{flag:"🇩🇪",name:"germany",hint:"Famous for cars and engineering"},{flag:"🇨🇳",name:"china",hint:"Most populated country in the world"}];
+const MOVIES=[{emojis:"🦁👑",name:"lion king",hint:"Disney lion prince movie"},{emojis:"❄️👸",name:"frozen",hint:"Let it go!"},{emojis:"🕷️👦",name:"spiderman",hint:"Friendly neighborhood superhero"},{emojis:"🧙⚡",name:"harry potter",hint:"Wizard with a lightning scar"},{emojis:"🐠🔍",name:"finding nemo",hint:"Just keep swimming!"},{emojis:"👸🥿",name:"cinderella",hint:"Lost her shoe at midnight"},{emojis:"🍎💤👸",name:"snow white",hint:"Fairest of them all"},{emojis:"🧞💫",name:"aladdin",hint:"A whole new world"},{emojis:"🐻🍯",name:"winnie the pooh",hint:"Loves honey, Oh bother!"},{emojis:"🚂🐲",name:"how to train your dragon",hint:"Boy befriends a Night Fury"}];
+const WORDS=["JAVASCRIPT","PYTHON","GAMING","MOBILE","ROCKET","PUZZLE","CODING","GALAXY","DRAGON","WIZARD","PLANET","CASTLE","NINJA","ROBOT","PIRATE","STORM","FLAME","OCEAN","FOREST","THUNDER"];
+const HANGWORDS=["ELEPHANT","CHOCOLATE","COMPUTER","FOOTBALL","RAINBOW","MOUNTAIN","BUTTERFLY","ADVENTURE","KEYBOARD","SUNFLOWER","DINOSAUR","UMBRELLA","TELESCOPE","WATERFALL","CHAMPION"];
+const SENTENCES=["The quick brown fox jumps over the lazy dog","Gaming is the best hobby in the whole world","Yug Games is the coolest website ever made","The sun sets beautifully over the mountains today","Pack my box with five dozen liquor jugs"];
+const CRAFT={};
+["fire+water","water+fire"].forEach(k=>CRAFT[k]={e:"💨",n:"steam"});
+["water+earth","earth+water"].forEach(k=>CRAFT[k]={e:"🌱",n:"plant"});
+["fire+earth","earth+fire"].forEach(k=>CRAFT[k]={e:"🌋",n:"lava"});
+["fire+air","air+fire"].forEach(k=>CRAFT[k]={e:"💥",n:"explosion"});
+["water+air","air+water"].forEach(k=>CRAFT[k]={e:"🌊",n:"wave"});
+["earth+air","air+earth"].forEach(k=>CRAFT[k]={e:"🌪️",n:"tornado"});
+["lava+water","water+lava"].forEach(k=>CRAFT[k]={e:"🪨",n:"stone"});
+["plant+fire","fire+plant"].forEach(k=>CRAFT[k]={e:"💨",n:"smoke"});
+["stone+fire","fire+stone"].forEach(k=>CRAFT[k]={e:"⚙️",n:"metal"});
+["plant+water","water+plant"].forEach(k=>CRAFT[k]={e:"🌳",n:"tree"});
+["metal+fire","fire+metal"].forEach(k=>CRAFT[k]={e:"⚔️",n:"sword"});
+["tree+fire","fire+tree"].forEach(k=>CRAFT[k]={e:"🪵",n:"wood"});
+["wood+fire","fire+wood"].forEach(k=>CRAFT[k]={e:"🏠",n:"house"});
+["stone+water","water+stone"].forEach(k=>CRAFT[k]={e:"🏝️",n:"island"});
+["metal+stone","stone+metal"].forEach(k=>CRAFT[k]={e:"🔧",n:"tool"});
+["explosion+stone","stone+explosion"].forEach(k=>CRAFT[k]={e:"💎",n:"diamond"});
+["steam+air","air+steam"].forEach(k=>CRAFT[k]={e:"☁️",n:"cloud"});
+["cloud+fire","fire+cloud"].forEach(k=>CRAFT[k]={e:"⚡",n:"lightning"});
+["lightning+metal","metal+lightning"].forEach(k=>CRAFT[k]={e:"🤖",n:"robot"});
+["plant+earth","earth+plant"].forEach(k=>CRAFT[k]={e:"🌾",n:"wheat"});
+["wheat+water","water+wheat"].forEach(k=>CRAFT[k]={e:"🍞",n:"bread"});
+["robot+lightning","lightning+robot"].forEach(k=>CRAFT[k]={e:"🦾",n:"ai"});
+
+const CRICKETERS=[
+  {name:"Virat Kohli",e:"🏏",clues:["India","Batsman","Chase master","Run machine"]},
+  {name:"Rohit Sharma",e:"🏏",clues:["India","Opener","Hitman","3x double centuries"]},
+  {name:"MS Dhoni",e:"🧤",clues:["India","Captain Cool","Finisher","2011 WC winner"]},
+  {name:"Sachin Tendulkar",e:"🏏",clues:["India","God of Cricket","100 centuries","Little Master"]},
+  {name:"Jasprit Bumrah",e:"🎳",clues:["India","Fast bowler","Yorker king","Unusual action"]},
+  {name:"Ravindra Jadeja",e:"⚡",clues:["India","All-rounder","Left-arm spinner","Fielding legend"]},
+  {name:"KL Rahul",e:"🏏",clues:["India","Elegant batsman","Wicket-keeper","Karnataka"]},
+  {name:"Hardik Pandya",e:"💪",clues:["India","Power hitter","Fast bowler","All-rounder"]},
+  {name:"Shubman Gill",e:"🏏",clues:["India","Young star","Opener","Punjab"]},
+  {name:"Rishabh Pant",e:"🧤",clues:["India","Aggressive","Left-handed","WK-batsman"]},
+  {name:"Ravichandran Ashwin",e:"🎳",clues:["India","Off-spinner","Test specialist","Tamil Nadu"]},
+  {name:"Mohammed Shami",e:"🎳",clues:["India","Fast bowler","Swing king","Bengal"]},
+  {name:"Suryakumar Yadav",e:"🏏",clues:["India","T20 specialist","Mr 360","Mumbai"]},
+  {name:"Yashasvi Jaiswal",e:"🏏",clues:["India","Young opener","Left-handed","Mumbai"]},
+  {name:"Ben Stokes",e:"⚡",clues:["England","All-rounder","Test captain","2019 WC hero"]},
+  {name:"Joe Root",e:"🏏",clues:["England","Fab Four","Test legend","Yorkshire"]},
+  {name:"James Anderson",e:"🎳",clues:["England","Swing master","Most Test wickets","Lancashire"]},
+  {name:"Stuart Broad",e:"🎳",clues:["England","Fast bowler","Ashes hero","Retired 2023"]},
+  {name:"Harry Brook",e:"🏏",clues:["England","Young talent","Aggressive batsman","Yorkshire"]},
+  {name:"Jonny Bairstow",e:"🏏",clues:["England","Aggressive","WK-batsman","Yorkshire"]},
+  {name:"Steve Smith",e:"🏏",clues:["Australia","Unorthodox","Former captain","Test legend"]},
+  {name:"David Warner",e:"🏏",clues:["Australia","Left-handed opener","Aggressive","Big Bash"]},
+  {name:"Pat Cummins",e:"🎳",clues:["Australia","Test captain","Fast bowler","WC winner"]},
+  {name:"Mitchell Starc",e:"🎳",clues:["Australia","Left-arm fast","Yorker specialist","Victoria"]},
+  {name:"Glenn Maxwell",e:"⚡",clues:["Australia","The Big Show","Off-spinner","Power hitter"]},
+  {name:"Travis Head",e:"🏏",clues:["Australia","Left-handed","WC 2023 hero","South Australia"]},
+  {name:"Marnus Labuschagne",e:"🏏",clues:["Australia","Test specialist","Concussion sub","Queensland"]},
+  {name:"Josh Hazlewood",e:"🎳",clues:["Australia","Accurate","Fast bowler","NSW"]},
+  {name:"Babar Azam",e:"🏏",clues:["Pakistan","Captain","Elegant batsman","Top-ranked"]},
+  {name:"Shaheen Afridi",e:"🎳",clues:["Pakistan","Left-arm fast","Tall bowler","Young star"]},
+  {name:"Mohammad Rizwan",e:"🧤",clues:["Pakistan","WK-batsman","T20 star","Peshawar"]},
+  {name:"Shadab Khan",e:"⚡",clues:["Pakistan","Leg-spinner","All-rounder","Young talent"]},
+  {name:"Kane Williamson",e:"🏏",clues:["New Zealand","Captain","Gentleman","Hamilton"]},
+  {name:"Trent Boult",e:"🎳",clues:["New Zealand","Left-arm swing","Released","Rotorua"]},
+  {name:"Tim Southee",e:"🎳",clues:["New Zealand","Fast bowler","Test captain","Northland"]},
+  {name:"Devon Conway",e:"🏏",clues:["New Zealand","Left-handed","Debut double century","SA born"]},
+  {name:"Kagiso Rabada",e:"🎳",clues:["South Africa","Fast bowler","World class","Johannesburg"]},
+  {name:"Quinton de Kock",e:"🧤",clues:["South Africa","Left-handed","WK-batsman","Cape Town"]},
+  {name:"Anrich Nortje",e:"🎳",clues:["South Africa","Extreme pace","Fast bowler","Eastern Cape"]},
+  {name:"Temba Bavuma",e:"🏏",clues:["South Africa","Captain","Compact batsman","Cape Town"]},
+  {name:"Rashid Khan",e:"🎳",clues:["Afghanistan","Leg-spinner","IPL star","World class"]},
+  {name:"Mohammad Nabi",e:"⚡",clues:["Afghanistan","All-rounder","Off-spinner","Captain"]},
+  {name:"Shakib Al Hasan",e:"⚡",clues:["Bangladesh","All-rounder","Left-arm spinner","Captain"]},
+  {name:"Mushfiqur Rahim",e:"🧤",clues:["Bangladesh","WK-batsman","Senior player","Bogra"]},
+  {name:"Mustafizur Rahman",e:"🎳",clues:["Bangladesh","Cutters specialist","The Fizz","Left-arm"]},
+  {name:"Wanindu Hasaranga",e:"⚡",clues:["Sri Lanka","Leg-spinner","All-rounder","T20 star"]},
+  {name:"Kusal Mendis",e:"🏏",clues:["Sri Lanka","WK-batsman","Top order","Aggressive"]},
+  {name:"Nicholas Pooran",e:"🧤",clues:["West Indies","T20 specialist","Power hitter","Trinidad"]},
+  {name:"Shai Hope",e:"🏏",clues:["West Indies","Reliable","WK-batsman","Barbados"]},
+  {name:"Alzarri Joseph",e:"🎳",clues:["West Indies","Fast bowler","Record IPL debut","Antigua"]},
+  {name:"Virender Sehwag",e:"🏏",clues:["India","Legend","Explosive opener","Triple centurion"]},
+  {name:"Sourav Ganguly",e:"🏏",clues:["India","Legend","Dada","Prince of Kolkata"]},
+  {name:"Rahul Dravid",e:"🏏",clues:["India","Legend","The Wall","Head coach India"]},
+  {name:"Anil Kumble",e:"🎳",clues:["India","Legend","10 wickets in innings","Leg-spinner"]},
+  {name:"VVS Laxman",e:"🏏",clues:["India","Legend","Very Very Special","Hyderabad"]},
+  {name:"Harbhajan Singh",e:"🎳",clues:["India","Legend","Turbanator","Off-spinner"]},
+  {name:"Zaheer Khan",e:"🎳",clues:["India","Legend","Left-arm fast","Swing bowler"]},
+  {name:"Adam Gilchrist",e:"🧤",clues:["Australia","Legend","Explosive WK","Left-handed"]},
+  {name:"Ricky Ponting",e:"🏏",clues:["Australia","Legend","2x WC captain","Tasmania"]},
+  {name:"Shane Warne",e:"🎳",clues:["Australia","Legend","Ball of Century","Leg-spin god"]},
+  {name:"Brett Lee",e:"🎳",clues:["Australia","Legend","Extreme pace","NSW"]},
+  {name:"Brian Lara",e:"🏏",clues:["West Indies","Legend","World record 400*","Trinidad"]},
+  {name:"Curtly Ambrose",e:"🎳",clues:["West Indies","Legend","Tall fast bowler","Antigua"]},
+  {name:"Wasim Akram",e:"🎳",clues:["Pakistan","Legend","Sultan of Swing","Left-arm fast"]},
+  {name:"Waqar Younis",e:"🎳",clues:["Pakistan","Legend","Toe crusher","Right-arm fast"]},
+  {name:"Muttiah Muralitharan",e:"🎳",clues:["Sri Lanka","Legend","800 Test wickets","Off-spinner"]},
+  {name:"Kumar Sangakkara",e:"🧤",clues:["Sri Lanka","Legend","4 WC centuries","President MCC"]},
+  {name:"Mahela Jayawardene",e:"🏏",clues:["Sri Lanka","Legend","Former captain","374 Test high"]},
+  {name:"Jacques Kallis",e:"⚡",clues:["South Africa","Legend","Greatest all-rounder","Cape Town"]},
+  {name:"AB de Villiers",e:"🏏",clues:["South Africa","Legend","Mr 360","Fastest WC centuries"]},
+  {name:"Hashim Amla",e:"🏏",clues:["South Africa","Legend","Elegant batsman","Durban"]},
+  {name:"Brendon McCullum",e:"🏏",clues:["New Zealand","Legend","Baz","England Test coach"]},
+  {name:"Ross Taylor",e:"🏏",clues:["New Zealand","Legend","All-format star","Wellington"]},
+  {name:"Martin Guptill",e:"🏏",clues:["New Zealand","237* WC innings","Opener","Auckland"]},
+  {name:"Daniel Vettori",e:"⚡",clues:["New Zealand","Legend","Left-arm spinner","Former captain"]},
+  {name:"Inzamam-ul-Haq",e:"🏏",clues:["Pakistan","Legend","Multan Sultan","Former captain"]},
+  {name:"Shoaib Akhtar",e:"🎳",clues:["Pakistan","Legend","Rawalpindi Express","Fastest ever"]},
+  {name:"Saeed Anwar",e:"🏏",clues:["Pakistan","Legend","Elegant opener","Left-handed"]},
+  {name:"Chaminda Vaas",e:"🎳",clues:["Sri Lanka","Legend","Left-arm fast","8 wickets opening"]},
+  {name:"Sanath Jayasuriya",e:"🏏",clues:["Sri Lanka","Legend","Pinch hitter","Left-handed"]},
+  {name:"Arjuna Ranatunga",e:"🏏",clues:["Sri Lanka","Legend","1996 WC captain","Chunky batsman"]},
+];
+
+const FOOTBALLERS=[
+  {name:"Lionel Messi",e:"🐐",clues:["Argentina","GOAT","8 Ballon dOr","World Cup 2022"]},
+  {name:"Cristiano Ronaldo",e:"⚽",clues:["Portugal","CR7","5 Ballon dOr","Most international goals"]},
+  {name:"Kylian Mbappe",e:"⚡",clues:["France","Speed demon","WC 2018 winner","PSG legend"]},
+  {name:"Erling Haaland",e:"💪",clues:["Norway","Goal machine","Man City","53 goals in season"]},
+  {name:"Vinicius Jr",e:"🎭",clues:["Brazil","Real Madrid","Dribbler","Samba style"]},
+  {name:"Jude Bellingham",e:"🌟",clues:["England","Real Madrid","Midfielder","Birmingham born"]},
+  {name:"Neymar Jr",e:"🎪",clues:["Brazil","Dribble king","PSG legend","Pele successor"]},
+  {name:"Kevin De Bruyne",e:"🎯",clues:["Belgium","Playmaker","Man City","Best passer"]},
+  {name:"Mohamed Salah",e:"🏃",clues:["Egypt","Liverpool","Egyptian King","Premier League"]},
+  {name:"Robert Lewandowski",e:"🎯",clues:["Poland","Barcelona","91 Bundesliga goals","Goal machine"]},
+  {name:"Harry Kane",e:"⚽",clues:["England","Bayern Munich","England captain","No trophies joke"]},
+  {name:"Luka Modric",e:"🎪",clues:["Croatia","Real Madrid","Ballon dOr 2018","Small but great"]},
+  {name:"Karim Benzema",e:"🐺",clues:["France","Ballon dOr 2022","Real Madrid legend","Striker"]},
+  {name:"Sadio Mane",e:"🦁",clues:["Senegal","Former Liverpool","Africa champion","Winger"]},
+  {name:"Antoine Griezmann",e:"🎭",clues:["France","Atletico Madrid","WC 2018 winner","Mini Messi"]},
+  {name:"Toni Kroos",e:"🎯",clues:["Germany","Real Madrid","Passing master","Retired 2024"]},
+  {name:"Virgil van Dijk",e:"🛡️",clues:["Netherlands","Liverpool","Best CB","Dutch giant"]},
+  {name:"Alisson Becker",e:"🧤",clues:["Brazil","Liverpool","World class GK","Porto Alegre"]},
+  {name:"Manuel Neuer",e:"🧤",clues:["Germany","Sweeper keeper","Bayern Munich","GK revolution"]},
+  {name:"Thibaut Courtois",e:"🧤",clues:["Belgium","Real Madrid GK","UCL 2022 hero","Tall keeper"]},
+  {name:"Phil Foden",e:"🌟",clues:["England","Man City","Stockport Iniesta","England star"]},
+  {name:"Bukayo Saka",e:"🚀",clues:["England","Arsenal","Young Gunner","England winger"]},
+  {name:"Marcus Rashford",e:"⚡",clues:["England","Man Utd","Wythenshawe born","Forward"]},
+  {name:"Declan Rice",e:"🛡️",clues:["England","Arsenal","West Ham captain","Midfielder"]},
+  {name:"Pedri",e:"🎭",clues:["Spain","Barcelona","La Masia","Young Iniesta"]},
+  {name:"Gavi",e:"⚡",clues:["Spain","Barcelona","La Masia","Young Ballon dOr nominee"]},
+  {name:"Federico Valverde",e:"💪",clues:["Uruguay","Real Madrid","Box to box","Engine"]},
+  {name:"Rodrygo",e:"⚡",clues:["Brazil","Real Madrid","Young winger","Santos born"]},
+  {name:"Raphinha",e:"🎭",clues:["Brazil","Barcelona","Winger","Porto Alegre born"]},
+  {name:"Bruno Fernandes",e:"🎯",clues:["Portugal","Man Utd captain","Penalty king","Playmaker"]},
+  {name:"Bernardo Silva",e:"🎭",clues:["Portugal","Man City","Technical wizard","Benfica youth"]},
+  {name:"Ruben Dias",e:"🛡️",clues:["Portugal","Man City","Centre back","Best defender award"]},
+  {name:"Rafael Leao",e:"⚡",clues:["Portugal","AC Milan","Winger","Serie A star"]},
+  {name:"Joao Felix",e:"🌟",clues:["Portugal","Atletico Madrid","Young star","126m transfer"]},
+  {name:"Jamal Musiala",e:"🌟",clues:["Germany","Bayern Munich","Young star","England-born German"]},
+  {name:"Florian Wirtz",e:"💫",clues:["Germany","Leverkusen","Young genius","Unstoppable 2023-24"]},
+  {name:"Joshua Kimmich",e:"🎯",clues:["Germany","Bayern Munich","Versatile","RB to midfielder"]},
+  {name:"Thomas Muller",e:"🎭",clues:["Germany","Bayern Munich","Raumdeuter","WC 2014 winner"]},
+  {name:"Martin Odegaard",e:"🎯",clues:["Norway","Arsenal captain","Playmaker","Real Madrid youth"]},
+  {name:"Son Heung-min",e:"⚽",clues:["South Korea","Tottenham captain","PL top scorer","Asian star"]},
+  {name:"Lautaro Martinez",e:"🐂",clues:["Argentina","Inter Milan","El Toro","WC winner"]},
+  {name:"Julian Alvarez",e:"🕷️",clues:["Argentina","Spider","WC winner","Man City star"]},
+  {name:"Alexis Mac Allister",e:"🎯",clues:["Argentina","Liverpool","WC winner","Brighton star"]},
+  {name:"Enzo Fernandez",e:"💪",clues:["Argentina","Chelsea","WC winner","Record signing"]},
+  {name:"Paulo Dybala",e:"🌟",clues:["Argentina","Roma","La Joya","Juventus legend"]},
+  {name:"Victor Osimhen",e:"⚽",clues:["Nigeria","Galatasaray","Striker","Napoli legend"]},
+  {name:"Khvicha Kvaratskhelia",e:"🌟",clues:["Georgia","PSG","Kvaradona","Napoli legend"]},
+  {name:"Achraf Hakimi",e:"🏃",clues:["Morocco","PSG","Right back","Madrid born"]},
+  {name:"Romelu Lukaku",e:"💪",clues:["Belgium","Roma","Power striker","Chelsea twice"]},
+  {name:"Kai Havertz",e:"🌟",clues:["Germany","Arsenal","Versatile","UCL 2021 goal"]},
+  {name:"Frenkie de Jong",e:"🎯",clues:["Netherlands","Barcelona","Midfielder","Ajax star"]},
+  {name:"Cody Gakpo",e:"⚡",clues:["Netherlands","Liverpool","Winger","PSV star"]},
+  {name:"Dusan Vlahovic",e:"⚽",clues:["Serbia","Juventus","Striker","Fiorentina star"]},
+  {name:"Thierry Henry",e:"⚽",clues:["France","Retired","Arsenal legend","WC winner"]},
+  {name:"Zinedine Zidane",e:"🎭",clues:["France","Retired","Headbutt","Ballon dOr legend"]},
+  {name:"Didier Drogba",e:"💪",clues:["Ivory Coast","Retired","Chelsea legend","Big game player"]},
+  {name:"Ronaldinho",e:"😁",clues:["Brazil","Retired","Big smile","Barcelona legend"]},
+  {name:"Ronaldo Nazario",e:"⚽",clues:["Brazil","Retired","R9","2x World Cup winner"]},
+  {name:"Pele",e:"👑",clues:["Brazil","Retired","3x World Cup","Greatest ever"]},
+  {name:"Roberto Carlos",e:"🎯",clues:["Brazil","Retired","Free kick legend","Left back"]},
+  {name:"Wayne Rooney",e:"⚽",clues:["England","Retired","Man Utd legend","England top scorer"]},
+  {name:"Steven Gerrard",e:"💪",clues:["England","Retired","Liverpool captain","Slip moment"]},
+  {name:"Frank Lampard",e:"🎯",clues:["England","Retired","Chelsea legend","Goals from midfield"]},
+  {name:"Xavi",e:"🎯",clues:["Spain","Retired","Barcelona legend","Tiki-taka master"]},
+  {name:"Andres Iniesta",e:"🎭",clues:["Spain","Retired","WC final goal","Barcelona legend"]},
+  {name:"Iker Casillas",e:"🧤",clues:["Spain","Retired","Saint Iker","Real Madrid GK legend"]},
+  {name:"Fernando Torres",e:"⚽",clues:["Spain","Retired","Liverpool legend","Euro 2008 winner"]},
+  {name:"Paolo Maldini",e:"🛡️",clues:["Italy","Retired","AC Milan legend","Best defender ever"]},
+  {name:"Francesco Totti",e:"👑",clues:["Italy","Retired","Roma legend","One club man"]},
+  {name:"Gianluigi Buffon",e:"🧤",clues:["Italy","Retired","Greatest GK ever","WC 2006 winner"]},
+  {name:"Andrea Pirlo",e:"🎯",clues:["Italy","Retired","Deep-lying playmaker","Juventus manager"]},
+  {name:"Johan Cruyff",e:"🎭",clues:["Netherlands","Retired","Total football","Cruyff turn inventor"]},
+  {name:"Marco van Basten",e:"⚽",clues:["Netherlands","Retired","1988 Euro final volley","Iconic striker"]},
+  {name:"Arjen Robben",e:"⚡",clues:["Netherlands","Retired","Cut inside left foot","Bayern legend"]},
+  {name:"Oliver Kahn",e:"🧤",clues:["Germany","Retired","Titan","Bayern Munich GK legend"]},
+  {name:"Miroslav Klose",e:"⚽",clues:["Germany","Retired","WC all-time top scorer","Humble striker"]},
+  {name:"Ronaldo Nazario",e:"⚽",clues:["Brazil","The Phenomenon","R9","Bucked tooth smile"]},
+  {name:"Patrick Vieira",e:"💪",clues:["France","Retired","Arsenal Invincibles","Midfield warrior"]},
+  {name:"Dennis Bergkamp",e:"⚽",clues:["Netherlands","Retired","Non-flying Dutchman","Arsenal legend"]},
+  {name:"Ruud van Nistelrooy",e:"⚽",clues:["Netherlands","Retired","Goal machine","Man Utd legend"]},
+];
+
+// ── MODAL ─────────────────────────────────────────────────────
+const TITLES={snake:'🐍 Snake Game',circle:'⭕ Draw Perfect Circle',click:'👆 Click Speed',rps:'🪨 Rock Paper Scissors',memory:'🃏 Memory Cards',bubble:'🔵 Bubble Pop',mine:'💣 Minesweeper',basket:'🏀 Basketball',craft:'⚗️ Infinite Craft',dice:'🎲 Dice Roller',trivia:'🧠 Trivia Quiz',logo:'🏷️ Logo Quiz',flag:'🌍 Flag Quiz',song:'🎵 Guess the Movie',hang:'🔤 Hangman',word:'✍️ Word Scramble',math:'🧮 Math Challenge',type:'⌨️ Typing Speed',cricket:'🏏 Guess the Cricketer',football:'⚽ Guess the Footballer'};
+
+function openGame(g){
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal-title').textContent=TITLES[g]||g;
+  const c=document.getElementById('modal-content');
+  const fns={snake:initSnake,circle:initCircle,click:initClick,rps:initRPS,memory:initMemory,bubble:initBubble,mine:initMine,basket:initBasket,craft:initCraft,dice:initDice,trivia:initTrivia,logo:initLogo,flag:initFlag,song:initSong,hang:initHang,word:initWord,math:initMath,type:initType,cricket:()=>initSports(c,CRICKETERS,'var(--green)','cricket'),football:()=>initSports(c,FOOTBALLERS,'var(--blue)','football')};
+  if(fns[g])fns[g](c);
+}
+function closeGame(){
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-content').innerHTML='';
+  ['_gi','_ci','_mi','_bi','_bai'].forEach(k=>{if(window[k]){clearInterval(window[k]);window[k]=null;}});
+  if(window._baf){cancelAnimationFrame(window._baf);window._baf=null;}
+  document.onkeydown=null;
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeGame();});
+
+// ── SNAKE ─────────────────────────────────────────────────────
+function initSnake(el){
+  el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:22px;color:var(--green);margin-bottom:8px">Score: <span id="ss">0</span></div><canvas id="sc" width="310" height="310" style="display:block;margin:0 auto;border:3px solid var(--green);border-radius:12px;background:#060f06"></canvas><p style="text-align:center;color:var(--text2);font-size:12px;margin:8px 0">Arrow keys or WASD</p><button class="gbtn" onclick="startSnake()" style="background:var(--green);color:#000">▶ Start Game</button>`;
+}
+function startSnake(){
+  const cv=document.getElementById('sc'),ctx=cv.getContext('2d'),sz=15,C=20,R=20;
+  let sn=[{x:10,y:10}],dir={x:1,y:0},food={x:5,y:5},sc=0,run=true;
+  document.onkeydown=e=>{const m={'ArrowUp':{x:0,y:-1},'ArrowDown':{x:0,y:1},'ArrowLeft':{x:-1,y:0},'ArrowRight':{x:1,y:0},'w':{x:0,y:-1},'s':{x:0,y:1},'a':{x:-1,y:0},'d':{x:1,y:0}};if(m[e.key])dir=m[e.key];};
+  if(window._gi)clearInterval(window._gi);
+  window._gi=setInterval(()=>{
+    if(!run)return;
+    const h={x:sn[0].x+dir.x,y:sn[0].y+dir.y};
+    if(h.x<0||h.x>=C||h.y<0||h.y>=R||sn.some(s=>s.x===h.x&&s.y===h.y)){run=false;clearInterval(window._gi);ctx.fillStyle='rgba(0,0,0,0.75)';ctx.fillRect(0,0,310,310);ctx.fillStyle='#0be881';ctx.font='bold 26px Fredoka One';ctx.textAlign='center';ctx.fillText('Game Over!',155,130);ctx.fillStyle='white';ctx.font='18px Fredoka One';ctx.fillText('Score: '+sc,155,165);ctx.fillText('Press Start to play again',155,200);return;}
+    sn.unshift(h);if(h.x===food.x&&h.y===food.y){sc++;food={x:Math.floor(Math.random()*C),y:Math.floor(Math.random()*R)};const e=document.getElementById('ss');if(e)e.textContent=sc;}else sn.pop();
+    ctx.fillStyle='#060f06';ctx.fillRect(0,0,310,310);
+    ctx.fillStyle='#ff4f6d';ctx.beginPath();ctx.arc(food.x*sz+sz/2,food.y*sz+sz/2,sz/2-1,0,Math.PI*2);ctx.fill();
+    sn.forEach((s,i)=>{ctx.fillStyle=i===0?'#0be881':`rgba(11,232,129,${Math.max(0.2,1-i/sn.length*0.7)})`;ctx.fillRect(s.x*sz+1,s.y*sz+1,sz-2,sz-2);});
+  },130);
+}
+
+// ── CIRCLE ────────────────────────────────────────────────────
+function initCircle(el){
+  el.innerHTML=`<div id="cs" style="text-align:center;font-family:'Fredoka One',cursive;font-size:44px;color:var(--blue);margin-bottom:4px">—%</div><div id="cl" style="text-align:center;color:var(--text2);font-size:13px;margin-bottom:10px">Draw a circle below!</div><canvas id="cc" width="280" height="280" style="display:block;margin:0 auto;border:3px solid var(--blue);border-radius:50%;background:#06060f;cursor:crosshair;touch-action:none"></canvas><div id="cm" style="text-align:center;font-size:16px;font-weight:800;min-height:24px;margin-top:10px"></div><button class="gbtn" onclick="clearCircle()" style="background:var(--blue);color:#000">🔄 Try Again</button>`;
+  const cv=document.getElementById('cc'),ctx=cv.getContext('2d');let drawing=false,pts=[];
+  ctx.strokeStyle='#48dbfb';ctx.lineWidth=3;ctx.lineCap='round';
+  function gp(ev){const r=cv.getBoundingClientRect(),t=ev.touches?ev.touches[0]:ev;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+  cv.onmousedown=cv.ontouchstart=ev=>{ev.preventDefault();drawing=true;pts=[];const p=gp(ev);ctx.clearRect(0,0,280,280);ctx.beginPath();ctx.moveTo(p.x,p.y);pts.push(p);};
+  cv.onmousemove=cv.ontouchmove=ev=>{ev.preventDefault();if(!drawing)return;const p=gp(ev);ctx.lineTo(p.x,p.y);ctx.stroke();pts.push(p);};
+  cv.onmouseup=cv.ontouchend=ev=>{ev.preventDefault();if(!drawing||pts.length<20)return;drawing=false;const cx=pts.reduce((s,p)=>s+p.x,0)/pts.length,cy=pts.reduce((s,p)=>s+p.y,0)/pts.length,radii=pts.map(p=>Math.hypot(p.x-cx,p.y-cy)),avg=radii.reduce((s,r)=>s+r,0)/radii.length,std=Math.sqrt(radii.reduce((s,r)=>s+Math.pow(r-avg,2),0)/radii.length),sc=Math.max(0,Math.min(100,Math.round(100-(std/avg)*150)));document.getElementById('cs').textContent=sc+'%';document.getElementById('cm').textContent=sc>=95?'🏆 LEGENDARY!':sc>=85?'🌟 Almost perfect!':sc>=70?'😎 Great circle!':sc>=55?'👍 Not bad!':'😂 Keep practicing!';};
+  window.clearCircle=()=>{ctx.clearRect(0,0,280,280);document.getElementById('cs').textContent='—%';document.getElementById('cm').textContent='';};
+}
+
+// ── CLICK SPEED ───────────────────────────────────────────────
+function initClick(el){
+  let clicks=0,timeLeft=10,running=false;
+  el.innerHTML=`<div id="cka" onclick="hClick()" style="width:100%;height:160px;background:linear-gradient(135deg,#1a0a2e,#2d1b69);border:3px solid var(--purple);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:'Fredoka One',cursive;font-size:22px;color:var(--purple);margin-bottom:12px;user-select:none"><div style="font-size:32px">👆</div><div id="ckt">Click to Start!</div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">${['Clicks','Time','CPS'].map((l,i)=>`<div style="background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:9px"><div id="cks${i}" style="font-family:'Fredoka One',cursive;font-size:24px;color:${['var(--pink)','var(--yellow)','var(--green)'][i]}">${i===1?'10s':'0'}</div><div style="font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase">${l}</div></div>`).join('')}</div>`;
+  window.hClick=()=>{
+    if(!running){clicks=0;timeLeft=10;running=true;document.getElementById('ckt').textContent='CLICK!';if(window._ci)clearInterval(window._ci);window._ci=setInterval(()=>{timeLeft--;const e=document.getElementById('cks1');if(e)e.textContent=timeLeft+'s';if(timeLeft<=0){clearInterval(window._ci);running=false;const cps=(clicks/10).toFixed(1);const e2=document.getElementById('ckt');if(e2)e2.textContent=cps+' CPS 🎉';const e3=document.getElementById('cks2');if(e3)e3.textContent=cps;}},1000);}
+    if(running&&timeLeft>0){clicks++;const e1=document.getElementById('cks0');const e2=document.getElementById('cks2');if(e1)e1.textContent=clicks;if(e2)e2.textContent=(clicks/(10-timeLeft+0.01)).toFixed(1);}
+  };
+}
+
+// ── RPS ───────────────────────────────────────────────────────
+function initRPS(el){
+  let w=0,l=0,t=0,round=0;
+  function render(res='',pe='',ce=''){
+    el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:18px;margin-bottom:14px;color:var(--green)">W:${w} L:${l} T:${t} | Round ${round}/5</div>${res?`<div style="font-size:44px;margin-bottom:6px">${pe} vs ${ce}</div><div style="font-family:'Fredoka One',cursive;font-size:24px;color:${res==='You Win!'?'var(--green)':res==='CPU Wins!'?'var(--red)':'var(--yellow)'};margin-bottom:14px">${res}</div>`:''}<div style="display:flex;gap:12px;justify-content:center;margin-bottom:14px">${[['🪨','rock'],['📄','paper'],['✂️','scissors']].map(([e,n])=>`<button onclick="pickRPS('${n}')" style="font-size:42px;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all 0.15s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">${e}</button>`).join('')}</div>${round>=5?`<div style="font-family:'Fredoka One',cursive;font-size:20px;color:${w>l?'var(--green)':w<l?'var(--red)':'var(--yellow)'};margin-bottom:10px">${w>l?'🏆 You Win!':w<l?'💻 CPU Wins!':'🤝 Draw!'}</div><button class="gbtn" onclick="initRPS(document.getElementById('modal-content'))" style="background:var(--green);color:#000">🔄 Again</button>`:''}</div>`;
+    window.pickRPS=p=>{if(round>=5)return;const opts=['rock','paper','scissors'],c=opts[Math.floor(Math.random()*3)],em={rock:'🪨',paper:'📄',scissors:'✂️'};round++;let rs;if(p===c)rs='Tie!',t++;else if((p==='rock'&&c==='scissors')||(p==='paper'&&c==='rock')||(p==='scissors'&&c==='paper'))rs='You Win!',w++;else rs='CPU Wins!',l++;render(rs,em[p],em[c]);};
+  }
+  render();
+}
+
+// ── MEMORY ────────────────────────────────────────────────────
+function initMemory(el){
+  const ems=['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+  let cards=[...ems,...ems].sort(()=>Math.random()-0.5).map((e,i)=>({id:i,e,f:false,m:false}));
+  let sel=[],moves=0,canFlip=true;
+  function render(){
+    el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:17px;color:var(--pink);margin-bottom:10px">Moves: ${moves} | Pairs: ${cards.filter(c=>c.m).length/2}/8</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:290px;margin:0 auto">${cards.map(c=>`<button onclick="flipM(${c.id})" style="aspect-ratio:1;border-radius:8px;border:2px solid ${c.m?'var(--green)':c.f?'var(--pink)':'var(--border)'};background:${c.f||c.m?'var(--card)':'var(--bg)'};font-size:24px;cursor:pointer;transition:all 0.2s">${c.f||c.m?c.e:'❓'}</button>`).join('')}</div>`;
+    if(cards.every(c=>c.m)){setTimeout(()=>{el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">🏆</div><div style="font-family:'Fredoka One',cursive;font-size:28px;color:var(--pink)">Done in ${moves} moves!</div><button class="gbtn" onclick="initMemory(document.getElementById('modal-content'))" style="background:var(--pink);color:white">🔄 Again</button></div>`;},400);}
+    window.flipM=id=>{if(!canFlip)return;const c=cards.find(c=>c.id===id);if(!c||c.f||c.m||sel.length===2)return;c.f=true;sel.push(c);if(sel.length===2){moves++;canFlip=false;if(sel[0].e===sel[1].e){sel.forEach(c=>c.m=true);sel=[];canFlip=true;render();}else{setTimeout(()=>{sel.forEach(c=>c.f=false);sel=[];canFlip=true;render();},700);}};render();};
+  }
+  render();
+}
+
+// ── BUBBLE POP ────────────────────────────────────────────────
+function initBubble(el){
+  el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:20px;color:var(--teal);margin-bottom:8px">Popped: <span id="bpc">0</span> | Time: <span id="bpt">30</span>s</div><canvas id="bpc2" width="320" height="270" style="display:block;margin:0 auto;border:2px solid var(--teal);border-radius:14px;background:#060f0f;cursor:pointer"></canvas><button class="gbtn" onclick="startBubble()" style="background:var(--teal);color:#000">▶ Start</button>`;
+}
+function startBubble(){
+  const cv=document.getElementById('bpc2'),ctx=cv.getContext('2d');
+  let bubs=[],popped=0,tl=30;
+  const mb=()=>({x:Math.random()*280+20,y:Math.random()*230+20,r:Math.random()*20+12,c:`hsl(${Math.random()*360},70%,60%)`,dx:(Math.random()-0.5)*0.8,dy:(Math.random()-0.5)*0.8});
+  for(let i=0;i<10;i++)bubs.push(mb());
+  if(window._gi)clearInterval(window._gi);if(window._bi)clearInterval(window._bi);
+  window._gi=setInterval(()=>{tl--;const e=document.getElementById('bpt');if(e)e.textContent=tl;if(tl<=0){clearInterval(window._gi);clearInterval(window._bi);ctx.fillStyle='rgba(0,0,0,0.75)';ctx.fillRect(0,0,320,270);ctx.fillStyle='var(--teal)';ctx.font='bold 24px Fredoka One';ctx.textAlign='center';ctx.fillText('Popped: '+popped+'!',160,135);}},1000);
+  window._bi=setInterval(()=>{ctx.clearRect(0,0,320,270);bubs.forEach(b=>{b.x+=b.dx;b.y+=b.dy;if(b.x<b.r||b.x>320-b.r)b.dx*=-1;if(b.y<b.r||b.y>270-b.r)b.dy*=-1;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle=b.c+'70';ctx.fill();ctx.strokeStyle=b.c;ctx.lineWidth=2;ctx.stroke();});},16);
+  cv.onclick=ev=>{if(tl<=0)return;const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;bubs=bubs.filter(b=>{const hit=Math.hypot(mx-b.x,my-b.y)<b.r;if(hit){popped++;const e2=document.getElementById('bpc');if(e2)e2.textContent=popped;bubs.push(mb());}return!hit;});};
+}
+
+// ── MINESWEEPER ───────────────────────────────────────────────
+function initMine(el){
+  const R=8,C=8,M=10;
+  let board=Array.from({length:R},()=>Array(C).fill(0));
+  let rev=Array.from({length:R},()=>Array(C).fill(false));
+  let flag=Array.from({length:R},()=>Array(C).fill(false));
+  let over=false,placed=0;
+  while(placed<M){const r=Math.floor(Math.random()*R),c=Math.floor(Math.random()*C);if(board[r][c]!=='M'){board[r][c]='M';placed++;}}
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(board[r][c]!=='M'){let n=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<R&&nc>=0&&nc<C&&board[nr][nc]==='M')n++;}board[r][c]=n;}
+  function reveal(r,c){if(r<0||r>=R||c<0||c>=C||rev[r][c]||flag[r][c])return;rev[r][c]=true;if(board[r][c]===0)for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)reveal(r+dr,c+dc);}
+  const numColors=['','#48dbfb','#0be881','#ff4f6d','#a29bfe','#ff9f43','#00d2d3','#fd79a8','#ffd32a'];
+  function rb(){
+    el.innerHTML=`<div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:8px">Left click: reveal • Right click: flag 🚩</div><div id="mboard" style="display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:280px;margin:0 auto"></div><div id="mmsg" style="text-align:center;font-family:'Fredoka One',cursive;font-size:18px;margin-top:10px;min-height:24px"></div><button class="gbtn" onclick="initMine(document.getElementById('modal-content'))" style="background:var(--yellow);color:#000">🔄 New Game</button>`;
+    const g=document.getElementById('mboard');
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const b=document.createElement('button');b.style.cssText='width:100%;aspect-ratio:1;border-radius:5px;border:none;font-size:11px;font-weight:700;cursor:pointer;';if(rev[r][c]){b.style.background=board[r][c]==='M'?'var(--red)':'var(--bg)';b.style.border='1px solid var(--border)';b.textContent=board[r][c]==='M'?'💣':board[r][c]>0?board[r][c]:'';if(board[r][c]>0)b.style.color=numColors[board[r][c]]||'white';}else if(flag[r][c]){b.style.background='var(--card)';b.textContent='🚩';}else{b.style.background='var(--card)';}
+    const rr=r,cc=c;
+    b.onclick=()=>{if(over||rev[rr][cc]||flag[rr][cc])return;if(board[rr][cc]==='M'){over=true;for(let i=0;i<R;i++)for(let j=0;j<C;j++)if(board[i][j]==='M')rev[i][j]=true;rb();document.getElementById('mmsg').textContent='💥 BOOM! Game Over!';}else{reveal(rr,cc);rb();const won=board.flat().filter(x=>x!=='M').length===rev.flat().filter(Boolean).length;if(won){over=true;document.getElementById('mmsg').textContent='🏆 You Won!';}}};
+    b.oncontextmenu=ev=>{ev.preventDefault();if(!over&&!rev[rr][cc]){flag[rr][cc]=!flag[rr][cc];rb();}};
+    g.appendChild(b);}
+  }
+  rb();
+}
+
+// ── BASKETBALL ────────────────────────────────────────────────
+function initBasket(el){
+  let score=0,att=0,charging=false,charge=0,flying=false,bx=75,by=205,vx=0,vy=0,result='',ci;
+  el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:20px;color:var(--orange);margin-bottom:8px">Score: <span id="bsc">0</span> / <span id="bat">0</span></div><canvas id="bscv" width="300" height="240" style="display:block;margin:0 auto;border:2px solid var(--orange);border-radius:14px;background:#060810;cursor:pointer;touch-action:none"></canvas><div style="text-align:center;font-size:13px;color:var(--orange);margin-top:8px;font-weight:700">Hold to charge power, release to shoot!</div>`;
+  const cv=document.getElementById('bscv'),ctx=cv.getContext('2d');
+  const hx=215,hy=72,hr=20;
+  function draw(){ctx.clearRect(0,0,300,240);ctx.fillStyle='#444';ctx.fillRect(hx+hr,hy-32,6,64);ctx.strokeStyle='#ff9f43';ctx.lineWidth=3;ctx.beginPath();ctx.arc(hx,hy,hr,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ff9f43';ctx.beginPath();ctx.arc(bx,by,15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(bx,by,15,0,Math.PI);ctx.stroke();if(charging){ctx.fillStyle='#222';ctx.fillRect(14,220,86,8);ctx.fillStyle=charge>70?'var(--red)':charge>40?'var(--yellow)':'var(--green)';ctx.fillRect(14,220,charge*0.86,8);}if(result){ctx.fillStyle=result==='in'?'var(--green)':'var(--red)';ctx.font='bold 22px Fredoka One';ctx.textAlign='center';ctx.fillText(result==='in'?'🏀 SCORE!':'Miss!',150,120);}}
+  function loop(){if(flying){bx+=vx;by+=vy;vy+=0.45;const d=Math.hypot(bx-hx,by-hy);if(d<hr+12&&by>hy-8&&by<hy+16){score++;const e=document.getElementById('bsc');if(e)e.textContent=score;result='in';flying=false;setTimeout(()=>{result='';bx=75;by=205;},800);}if(by>260||bx>320){result='out';flying=false;setTimeout(()=>{result='';bx=75;by=205;},700);}}draw();window._baf=requestAnimationFrame(loop);}
+  cv.onmousedown=cv.ontouchstart=ev=>{ev.preventDefault();if(flying)return;charging=true;charge=0;ci=setInterval(()=>{if(!charging){clearInterval(ci);return;}charge=Math.min(charge+2,100);},20);};
+  cv.onmouseup=cv.ontouchend=ev=>{ev.preventDefault();if(!charging)return;charging=false;clearInterval(ci);if(flying)return;att++;const eb=document.getElementById('bat');if(eb)eb.textContent=att;const p=charge/100;vx=p*4+1.5;vy=-(p*7.5+4);flying=true;charge=0;};
+  loop();
+}
+
+// ── CRAFT ─────────────────────────────────────────────────────
+function initCraft(el){
+  let items=[{e:'🔥',n:'fire'},{e:'💧',n:'water'},{e:'🌍',n:'earth'},{e:'💨',n:'air'}];
+  let sel=null,disc=new Set(['fire','water','earth','air']);
+  function render(){el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:16px;color:var(--orange);margin-bottom:6px">🧪 Discovered: ${disc.size} elements</div><div id="cmsg" style="text-align:center;font-size:13px;font-weight:700;min-height:20px;color:var(--yellow);margin-bottom:8px">Select two elements to combine!</div><div id="cws" style="min-height:140px;background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;margin-bottom:10px"></div><p style="text-align:center;font-size:12px;color:var(--text2)">💡 Tap two elements to combine</p>`;renderItems();}
+  function renderItems(){const ws=document.getElementById('cws');if(!ws)return;ws.innerHTML='';items.forEach((item,i)=>{const d=document.createElement('div');d.style.cssText=`background:var(--card);border:2px solid ${sel===i?'var(--yellow)':'var(--border)'};border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;${sel===i?'background:rgba(255,211,42,0.12)':''}`;d.innerHTML=`${item.e} ${item.n}`;d.onclick=()=>{if(sel===null){sel=i;renderItems();}else if(sel===i){sel=null;renderItems();}else{const a=items[sel],b=items[i],r=CRAFT[`${a.n}+${b.n}`]||CRAFT[`${b.n}+${a.n}`],msg=document.getElementById('cmsg');if(r){if(!disc.has(r.n)){disc.add(r.n);items.push({e:r.e,n:r.n});msg.textContent=`✨ New! ${r.e} ${r.n}`;document.querySelector('[style*="Discovered"]').textContent=`🧪 Discovered: ${disc.size} elements`;}else msg.textContent=`Already found ${r.e} ${r.n}!`;}else msg.textContent=`❌ No combination found...`;sel=null;renderItems();}};ws.appendChild(d);});}
+  render();
+}
+
+// ── DICE ──────────────────────────────────────────────────────
+function initDice(el){
+  let rolls=[],total=0,left=5;const f=['⚀','⚁','⚂','⚃','⚄','⚅'];
+  function render(){el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--purple);margin-bottom:8px">Rolls left: ${left} | Total: ${total}</div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:16px;min-height:64px;align-items:center">${rolls.map(r=>`<div style="font-size:48px">${f[r-1]}</div>`).join('')}</div>${left>0?`<button class="gbtn" onclick="rollD()" style="background:var(--purple);color:white">🎲 Roll Dice!</button>`:`<div style="font-family:'Fredoka One',cursive;font-size:28px;color:var(--yellow);margin-bottom:10px">Final Score: ${total}!</div><div style="color:var(--text2);margin-bottom:12px">${total>=25?'🏆 Amazing roll!':total>=18?'🌟 Great!':total>=12?'👍 Not bad!':'😅 Bad luck!'}</div><button class="gbtn" onclick="initDice(document.getElementById('modal-content'))" style="background:var(--purple);color:white">🔄 Again</button>`}</div>`;
+  window.rollD=()=>{if(left<=0)return;const r=Math.floor(Math.random()*6)+1;rolls.push(r);total+=r;left--;render();};}
+  render();
+}
+
+// ── TRIVIA ────────────────────────────────────────────────────
+function initTrivia(el){let sc=0,q=0;renderTrivia(el,sc,q);}
+function renderTrivia(el,sc,q){
+  if(q>=TRIVIA.length){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=9?'🏆':sc>=7?'🌟':sc>=5?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--purple)">${sc}/10</div><button class="gbtn" onclick="initTrivia(document.getElementById('modal-content'))" style="background:var(--purple);color:white">🔄 Again</button></div>`;return;}
+  const qi=TRIVIA[q];
+  el.innerHTML=`<div style="text-align:center;font-family:'Fredoka One',cursive;font-size:18px;color:var(--purple);margin-bottom:8px">Score: ${sc}/10</div><div style="height:5px;background:var(--border);border-radius:3px;margin-bottom:12px;overflow:hidden"><div style="height:100%;width:${q/10*100}%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:3px"></div></div><div style="font-size:15px;font-weight:700;margin-bottom:14px;text-align:center;line-height:1.5">Q${q+1}: ${qi.q}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${qi.opts.map((o,i)=>`<button id="to${i}" onclick="answerT(${i},${qi.ans},${sc},${q})" style="background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:12px 8px;border-radius:10px;cursor:pointer">${o}</button>`).join('')}</div>`;
+}
+function answerT(idx,ans,sc,q){
+  for(let i=0;i<4;i++){const b=document.getElementById('to'+i);if(b){b.onclick=null;if(i===ans){b.style.borderColor='var(--green)';b.style.background='rgba(11,232,129,0.15)';}else if(i===idx){b.style.borderColor='var(--red)';b.style.background='rgba(255,79,109,0.15)';}}}
+  if(idx===ans)sc++;
+  setTimeout(()=>renderTrivia(document.getElementById('modal-content'),sc,q+1),900);
+}
+
+// ── LOGO QUIZ ─────────────────────────────────────────────────
+function initLogo(el){let sc=0,idx=0;renderLogo(el,sc,idx);}
+function renderLogo(el,sc,idx){
+  if(idx>=LOGOS.length){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=9?'🏆':sc>=7?'🌟':sc>=5?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--yellow)">${sc}/10</div><button class="gbtn" onclick="initLogo(document.getElementById('modal-content'))" style="background:var(--yellow);color:#000">🔄 Again</button></div>`;return;}
+  const l=LOGOS[idx];
+  el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--yellow);margin-bottom:6px">Score: ${sc}/10 | Logo ${idx+1}/10</div><div style="width:130px;height:130px;background:white;border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:68px">${l.emoji}</div><div id="lf" style="font-size:15px;font-weight:800;min-height:22px;margin-bottom:6px;text-align:center"></div><p style="color:var(--text2);font-size:12px;margin-bottom:8px;text-align:center">💡 ${l.hint}</p><input id="li" type="text" placeholder="Type brand name..." autocomplete="off" style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;padding:11px 14px;border-radius:10px;outline:none;text-align:center" oninput="checkL(${sc},${idx})"></div>`;
+  document.getElementById('li').focus();
+}
+function checkL(sc,idx){const v=document.getElementById('li').value.toLowerCase().trim(),l=LOGOS[idx];if(v===l.name){document.getElementById('lf').textContent='✅ Correct!';document.getElementById('lf').style.color='var(--green)';document.getElementById('li').disabled=true;setTimeout(()=>renderLogo(document.getElementById('modal-content'),sc+1,idx+1),700);}};
+
+// ── FLAG QUIZ ─────────────────────────────────────────────────
+function initFlag(el){let sc=0,idx=0;renderFlag(el,sc,idx);}
+function renderFlag(el,sc,idx){
+  if(idx>=FLAGS.length){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=9?'🏆':sc>=7?'🌟':sc>=5?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--blue)">${sc}/10</div><button class="gbtn" onclick="initFlag(document.getElementById('modal-content'))" style="background:var(--blue);color:#000">🔄 Again</button></div>`;return;}
+  const f=FLAGS[idx];
+  el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--blue);margin-bottom:6px">Score: ${sc}/10 | Flag ${idx+1}/10</div><div style="font-size:90px;margin:0 auto 12px;text-align:center">${f.flag}</div><div id="ff" style="font-size:15px;font-weight:800;min-height:22px;margin-bottom:6px;text-align:center"></div><p style="color:var(--text2);font-size:12px;margin-bottom:8px;text-align:center">💡 ${f.hint}</p><input id="fi" type="text" placeholder="Type country name..." autocomplete="off" style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;padding:11px 14px;border-radius:10px;outline:none;text-align:center" oninput="checkF(${sc},${idx})"></div>`;
+  document.getElementById('fi').focus();
+}
+function checkF(sc,idx){const v=document.getElementById('fi').value.toLowerCase().trim(),f=FLAGS[idx];const correct=v===f.name||(f.name==='usa'&&(v==='united states'||v==='america'))||(f.name==='uk'&&v==='united kingdom');if(correct){document.getElementById('ff').textContent='✅ Correct!';document.getElementById('ff').style.color='var(--green)';document.getElementById('fi').disabled=true;setTimeout(()=>renderFlag(document.getElementById('modal-content'),sc+1,idx+1),700);}};
+
+// ── MOVIE GUESS ───────────────────────────────────────────────
+function initSong(el){let sc=0,idx=0;renderSong(el,sc,idx);}
+function renderSong(el,sc,idx){
+  if(idx>=MOVIES.length){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=9?'🏆':sc>=7?'🌟':sc>=5?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--pink)">${sc}/10</div><button class="gbtn" onclick="initSong(document.getElementById('modal-content'))" style="background:var(--pink);color:white">🔄 Again</button></div>`;return;}
+  const m=MOVIES[idx];
+  el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--pink);margin-bottom:8px">Score: ${sc}/10 | Movie ${idx+1}/10</div><div style="font-size:52px;margin:0 auto 12px;background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center">${m.emojis}</div><div id="sf" style="font-size:15px;font-weight:800;min-height:22px;margin-bottom:6px;text-align:center"></div><p style="color:var(--text2);font-size:12px;margin-bottom:8px;text-align:center">💡 ${m.hint}</p><input id="si" type="text" placeholder="Type movie name..." autocomplete="off" style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;padding:11px 14px;border-radius:10px;outline:none;text-align:center" oninput="checkS(${sc},${idx})"></div>`;
+  document.getElementById('si').focus();
+}
+function checkS(sc,idx){const v=document.getElementById('si').value.toLowerCase().trim(),m=MOVIES[idx];if(v===m.name||(m.name.includes(v)&&v.length>4)){document.getElementById('sf').textContent='✅ Correct!';document.getElementById('sf').style.color='var(--green)';document.getElementById('si').disabled=true;setTimeout(()=>renderSong(document.getElementById('modal-content'),sc+1,idx+1),700);}};
+
+// ── HANGMAN ───────────────────────────────────────────────────
+function initHang(el){
+  const word=HANGWORDS[Math.floor(Math.random()*HANGWORDS.length)];
+  let guessed=new Set(),wrong=0;
+  const faces=['😊','😟','😰','😱','😵','💀'];
+  function render(){const disp=word.split('').map(l=>guessed.has(l)?l:'_').join(' '),won=word.split('').every(l=>guessed.has(l)),lost=wrong>=6;
+  el.innerHTML=`<div style="text-align:center"><div style="font-size:52px;margin-bottom:6px">${wrong===0?'😊':faces[wrong-1]}</div><div style="font-family:'Fredoka One',cursive;font-size:28px;letter-spacing:5px;margin-bottom:10px;color:var(--red)">${disp}</div><div style="color:var(--text2);font-size:12px;margin-bottom:12px">Wrong: ${wrong}/6</div>${won?`<div style="font-family:'Fredoka One',cursive;font-size:24px;color:var(--green);margin-bottom:10px">🎉 You Won!</div>`:lost?`<div style="font-family:'Fredoka One',cursive;font-size:18px;color:var(--red);margin-bottom:8px">😵 Word: ${word}</div>`:`<div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:10px">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<button onclick="guessH('${l}')" ${guessed.has(l)?'disabled':''} style="width:32px;height:32px;border-radius:6px;border:2px solid ${guessed.has(l)?(word.includes(l)?'var(--green)':'var(--red)'):'var(--border)'};background:${guessed.has(l)?(word.includes(l)?'rgba(11,232,129,0.15)':'rgba(255,79,109,0.15)'):'var(--bg)'};color:var(--text);font-weight:700;font-size:12px;cursor:pointer">${l}</button>`).join('')}</div>`}<button class="gbtn" onclick="initHang(document.getElementById('modal-content'))" style="background:var(--red);color:white">🔄 New Word</button></div>`;
+  window.guessH=l=>{guessed.add(l);if(!word.includes(l))wrong++;render();};}
+  render();
+}
+
+// ── WORD SCRAMBLE ─────────────────────────────────────────────
+function initWord(el){
+  const shuf=[...WORDS].sort(()=>Math.random()-0.5);
+  let sc=0,idx=0;
+  function scr(w){let arr=w.split('');while(arr.join('')===w)arr=arr.sort(()=>Math.random()-0.5);return arr.join('');}
+  function render(){
+    if(idx>=shuf.length){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=16?'🏆':sc>=12?'🌟':sc>=8?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--orange)">${sc}/${shuf.length}</div><button class="gbtn" onclick="initWord(document.getElementById('modal-content'))" style="background:var(--orange);color:white">🔄 Again</button></div>`;return;}
+    const w=shuf[idx],s=scr(w);
+    el.innerHTML=`<div style="text-align:center"><div style="font-family:'Fredoka One',cursive;font-size:16px;color:var(--orange);margin-bottom:6px">Score: ${sc}/${shuf.length} | Word ${idx+1}/${shuf.length}</div><div style="font-family:'Fredoka One',cursive;font-size:34px;letter-spacing:4px;margin:10px 0;color:var(--yellow);background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:12px">${s}</div><div id="wf" style="font-size:15px;font-weight:800;min-height:22px;margin-bottom:8px;text-align:center"></div><input id="wi" type="text" placeholder="Unscramble..." autocomplete="off" style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;padding:11px 14px;border-radius:10px;outline:none;text-align:center;margin-bottom:7px" oninput="checkW('${w}')"><div><button class="gbtn2" onclick="checkW('${w}',true)" style="background:var(--orange);color:white">✓ Submit</button><button class="gbtn2" onclick="skipW('${w}')" style="background:var(--bg);border:2px solid var(--border);color:var(--text2)">Skip →</button></div></div>`;
+    document.getElementById('wi').focus();
+  }
+  window.checkW=(w,force)=>{const v=document.getElementById('wi').value.toUpperCase().trim();if(force||v===w){if(v===w){sc++;document.getElementById('wf').textContent='✅ Correct!';document.getElementById('wf').style.color='var(--green)';}else{document.getElementById('wf').textContent=`❌ Answer: ${w}`;document.getElementById('wf').style.color='var(--red)';}document.getElementById('wi').disabled=true;setTimeout(()=>{idx++;render();},800);}};
+  window.skipW=w=>{document.getElementById('wf').textContent=`Answer: ${w}`;document.getElementById('wf').style.color='var(--text2)';setTimeout(()=>{idx++;render();},700);};
+  render();
+}
+
+// ── MATH ──────────────────────────────────────────────────────
+function initMath(el){
+  let sc=0,tl=60,running=false;
+  function nq(){const a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1,ops=['+','-','×'],op=ops[Math.floor(Math.random()*ops.length)];return{q:`${a} ${op} ${b}`,ans:op==='+'?a+b:op==='-'?a-b:a*b};}
+  let curr=nq();
+  function render(){
+    el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div style="text-align:center;background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:8px"><div style="font-family:'Fredoka One',cursive;font-size:24px;color:var(--teal)">${sc}</div><div style="font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase">Score</div></div><div style="text-align:center;background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:8px"><div id="mtm" style="font-family:'Fredoka One',cursive;font-size:24px;color:var(--yellow)">${tl}s</div><div style="font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase">Time</div></div></div><div style="text-align:center;font-family:'Fredoka One',cursive;font-size:32px;margin-bottom:12px">${curr.q} = ?</div><input id="minp" type="number" placeholder="Answer..." style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:20px;font-weight:700;padding:11px 14px;border-radius:10px;outline:none;text-align:center;margin-bottom:8px" onkeydown="if(event.key==='Enter')chkM()"><button class="gbtn" onclick="${running?'chkM()':'startM()'}" style="background:var(--teal);color:#000">${running?'✓ Submit Answer':'▶ Start!'}</button>`;
+    if(running)setTimeout(()=>{const e=document.getElementById('minp');if(e)e.focus();},50);
+  }
+  window.startM=()=>{running=true;if(window._mi)clearInterval(window._mi);window._mi=setInterval(()=>{tl--;const e=document.getElementById('mtm');if(e)e.textContent=tl+'s';if(tl<=0){clearInterval(window._mi);running=false;document.getElementById('modal-content').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=20?'🏆':sc>=12?'🌟':sc>=6?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:var(--teal)">${sc} correct!</div><div style="color:var(--text2);margin:8px 0">${sc>=20?'Math genius!':sc>=12?'Great job!':sc>=6?'Not bad!':'Keep practicing!'}</div><button class="gbtn" onclick="initMath(document.getElementById('modal-content'))" style="background:var(--teal);color:#000">🔄 Again</button></div>`;}},1000);render();};
+  window.chkM=()=>{if(!running)return;const v=parseInt(document.getElementById('minp').value);if(v===curr.ans){sc++;document.getElementById('minp').style.borderColor='var(--green)';}else document.getElementById('minp').style.borderColor='var(--red)';setTimeout(()=>{curr=nq();render();},280);};
+  render();
+}
+
+// ── TYPING ────────────────────────────────────────────────────
+function initType(el){
+  const sent=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];let started=false,start=0;
+  el.innerHTML=`<div style="background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:14px;font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.6;color:var(--text)">${sent}</div><input id="tinp" type="text" placeholder="Start typing here..." style="width:100%;background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;padding:11px 14px;border-radius:10px;outline:none;margin-bottom:8px" oninput="chkType()"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;text-align:center">${['WPM','Accuracy','Time'].map((l,i)=>`<div style="background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:8px"><div id="tt${i}" style="font-family:'Fredoka One',cursive;font-size:22px;color:${['var(--blue)','var(--green)','var(--yellow)'][i]}">—</div><div style="font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase">${l}</div></div>`).join('')}</div>`;
+  window._typeSent=sent;
+  window.chkType=()=>{const v=document.getElementById('tinp').value;if(!started&&v.length>0){started=true;start=Date.now();}const cor=v.split('').filter((c,i)=>c===sent[i]).length,acc=v.length>0?Math.round((cor/v.length)*100):100,elapsed=(Date.now()-start)/1000,wpm=elapsed>0?Math.round((v.split(' ').length)/(elapsed/60)):0;const t0=document.getElementById('tt0'),t1=document.getElementById('tt1'),t2=document.getElementById('tt2');if(t0)t0.textContent=wpm;if(t1)t1.textContent=acc+'%';if(t2)t2.textContent=Math.round(elapsed)+'s';if(v===sent){document.getElementById('tinp').style.borderColor='var(--green)';document.getElementById('tinp').disabled=true;}};
+}
+
+// ── SPORTS QUIZ ───────────────────────────────────────────────
+function initSports(el,players,color,sport){
+  const pool=[...players].sort(()=>Math.random()-0.5).slice(0,20);
+  let idx=0,sc=0,streak=0;
+  function getOpts(p){return[p,...players.filter(x=>x.name!==p.name).sort(()=>Math.random()-0.5).slice(0,3)].sort(()=>Math.random()-0.5);}
+  function render(){
+    if(idx>=20){el.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:56px;margin-bottom:10px">${sc>=18?'🏆':sc>=14?'🌟':sc>=10?'👍':'😅'}</div><div style="font-family:'Fredoka One',cursive;font-size:32px;color:${color}">${sc}/20</div><div style="color:var(--text2);margin:8px 0">${sc>=18?'Absolute legend!':sc>=14?'Great knowledge!':sc>=10?'Not bad!':'Keep watching!'}</div><button class="gbtn" onclick="initSports(document.getElementById('modal-content'),[...${sport==='cricket'?'CRICKETERS':'FOOTBALLERS'}],'${color}','${sport}')" style="background:${color};color:${color==='var(--green)'?'#000':'#000'}">🔄 Play Again</button></div>`;return;}
+    const p=pool[idx],opts=getOpts(p);
+    el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px"><div style="text-align:center;background:var(--bg);border:2px solid var(--border);border-radius:9px;padding:8px"><div style="font-family:'Fredoka One',cursive;font-size:20px;color:${color}">${sc}</div><div style="font-size:9px;color:var(--text2);font-weight:700;text-transform:uppercase">Score</div></div><div style="text-align:center;background:var(--bg);border:2px solid var(--border);border-radius:9px;padding:8px"><div style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--yellow)">${idx+1}/20</div><div style="font-size:9px;color:var(--text2);font-weight:700;text-transform:uppercase">Question</div></div><div style="text-align:center;background:var(--bg);border:2px solid var(--border);border-radius:9px;padding:8px"><div style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--orange)">${streak}🔥</div><div style="font-size:9px;color:var(--text2);font-weight:700;text-transform:uppercase">Streak</div></div></div><div style="height:4px;background:var(--border);border-radius:3px;margin-bottom:12px;overflow:hidden"><div style="height:100%;width:${idx/20*100}%;background:${color};border-radius:3px"></div></div><div style="background:var(--card);border:2px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;text-align:center"><div style="font-size:58px;margin-bottom:8px">${p.e}</div><div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px">${p.clues.map(c=>`<span style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--text2)">${c}</span>`).join('')}</div><div style="font-size:12px;color:var(--text2);font-weight:600">Who is this ${sport==='cricket'?'🏏 cricketer':'⚽ footballer'}?</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="opts-grid">${opts.map((o,i)=>`<button id="sopt${i}" onclick="pickSport(${i},'${o.name.replace(/'/g,"\\'")}','${p.name.replace(/'/g,"\\'")}',${idx},${sc},${streak})" style="background:var(--bg);border:2px solid var(--border);color:var(--text);font-family:'Nunito',sans-serif;font-size:12.5px;font-weight:700;padding:12px 6px;border-radius:9px;cursor:pointer;transition:all 0.15s;text-align:center">${o.name}</button>`).join('')}</div>`;
+  }
+  window.pickSport=(i,sel,correct,curIdx,curSc,curStreak)=>{
+    document.querySelectorAll('#opts-grid button').forEach(b=>b.onclick=null);
+    let newSc=curSc,newStreak=curStreak;
+    if(sel===correct){document.getElementById('sopt'+i).style.borderColor='var(--green)';document.getElementById('sopt'+i).style.background='rgba(11,232,129,0.15)';newSc++;newStreak++;}
+    else{document.getElementById('sopt'+i).style.borderColor='var(--red)';document.getElementById('sopt'+i).style.background='rgba(255,79,109,0.15)';newStreak=0;document.querySelectorAll('#opts-grid button').forEach(b=>{if(b.textContent.trim()===correct){b.style.borderColor='var(--green)';b.style.background='rgba(11,232,129,0.15)';}});}
+    sc=newSc;streak=newStreak;idx=curIdx+1;
+    setTimeout(()=>render(),1100);
+  };
+  render();
+}
+function initCricket(el){initSports(el,[...CRICKETERS],'var(--green)','cricket');}
+function initFootball(el){initSports(el,[...FOOTBALLERS],'var(--blue)','football');}
+</script>
+</body>
+</html>
